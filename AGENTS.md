@@ -63,6 +63,13 @@ Read this file first before making changes or giving recommendations.
   Lint uses TypeScript recommended rules and hook correctness/dependency checks; generated code
   is excluded. Docker/Podman fallback is retained.
 - Production Docker runtime uses USER bun with owned app directory, dependencies and build output.
+- Release/tag workflow publishes the production Linux AMD64 image to GHCR using GITHUB_TOKEN.
+  It requires reusable CI to pass first: unit/UI and PostgreSQL 18 integration tests, migrations
+  on an isolated test database, typecheck, lint, and production build. The same CI runs for
+  branch pushes and pull requests with read-only permissions and disposable test credentials.
+  Git tags become image tags; only published non-prerelease releases update latest. Actions are
+  referenced by published major-version tags; local environment files and generated artifacts
+  are excluded from the build context.
 - Shared rate limits/quotas, trusted proxy policy, guest cleanup and leaderboard caching remain
   deferred production hardening. No unreliable process-local limiter or large UI refactor added.
 - Tooling exists for:

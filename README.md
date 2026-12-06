@@ -162,6 +162,42 @@ excluded. Typecheck may regenerate ignored React Router types, but checks do not
 The final production image runs as `bun` (UID 1000), with its working directory, dependencies,
 package metadata and built output owned by `bun`. The Compose development target remains separate.
 
+## Continuous Integration
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs on branch pushes and pull requests,
+and is reusable by the release workflow. It installs Bun 1.3.13 with the frozen lockfile,
+generates Prisma, and applies migrations to an isolated PostgreSQL 18 service. It then runs
+unit/UI tests, database integration tests, typecheck, lint, and the production build.
+The database credentials and session secret are disposable CI-only values; no repository
+secrets or production database access are required, including for fork pull requests.
+
+The release workflow calls the same CI workflow for the release tag. Image publishing depends
+on its successful completion, so a failed test, migration, typecheck, lint, or build blocks
+publication. Database migrations during CI affect only the temporary test database.
+
+## Release Docker Images
+
+The GitHub Actions workflow in [.github/workflows/release-image.yml](.github/workflows/release-image.yml)
+builds the production Dockerfile and publishes a Linux AMD64 image to
+`ghcr.io/sirber/mastermind` whenever a tag is pushed or a release is published.
+
+- Every run publishes the Git tag as the image tag (for example, `v1.0.0`). Docker-incompatible
+  characters in Git tags are sanitized by the metadata action; use version tags to avoid collisions.
+- Publishing a non-prerelease release also updates `latest`. Tag pushes and prereleases never
+  update `latest`; drafts do not trigger publication.
+- Pushing a tag and then publishing its release runs the workflow twice. Runs for the same tag
+  are serialized, not canceled, so the release can add `latest` after the tag build.
+- Authentication uses GitHub's built-in `GITHUB_TOKEN` with package-write permission; no separate
+  registry password is required. Actions use published major-version tags and builds use the Actions cache.
+- GHCR package visibility is configured separately; make the package public in GitHub package
+  settings if anonymous pulls are desired. Organization policies must permit package publishing.
+
+Provide `DATABASE_URL`, `SESSION_SECRET` (private, 32+ characters), and `NODE_ENV=production`
+at runtime. The workflow does not embed environment files or application secrets in the image,
+run production database migrations, or deploy the application. Apply migrations separately before rollout.
+Publishing an older stable release also updates `latest`; reserve stable release publication for
+the version intended for deployment.
+
 ## Deferred Production Hardening
 
 - Email ownership verification remains unresolved by explicit design; do not expose this sign-in
