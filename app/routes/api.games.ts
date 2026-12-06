@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs } from 'react-router';
-import { startGame } from '../api/gameHandlers';
-import { playerIdFromRequest } from '../api/playerSession';
+import { startGame } from '../composition/gameHandlers';
+import { playerIdFromRequest } from '../presentation/http/playerSession';
 
 export async function action({ request }: ActionFunctionArgs) {
   if (request.method !== 'POST')

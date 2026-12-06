@@ -1,9 +1,9 @@
 import type { ActionFunctionArgs } from 'react-router';
 import { GameError } from '../domain/game/errors/GameError';
 import { GameNotFoundError } from '../domain/game/errors/GameNotFoundError';
-import { parseGuess } from '../api/parseGuess';
-import { submitGuess } from '../api/gameHandlers';
-import { playerIdFromRequest } from '../api/playerSession';
+import { parseGuess } from '../presentation/http/parseGuess';
+import { submitGuess } from '../composition/gameHandlers';
+import { playerIdFromRequest } from '../presentation/http/playerSession';
 
 export async function action({ request, params }: ActionFunctionArgs) {
   const playerId = playerIdFromRequest(request);

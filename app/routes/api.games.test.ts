@@ -1,14 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { action } from './api.games';
-import { startGame } from '../api/gameHandlers';
+import { startGame } from '../composition/gameHandlers';
 
-vi.mock('../api/gameHandlers', () => ({
+vi.mock('../composition/gameHandlers', () => ({
   startGame: { handle: vi.fn() },
   submitGuess: { handle: vi.fn() },
   getGame: { handle: vi.fn() },
 }));
 
-vi.mock('../api/playerSession', () => ({ playerIdFromRequest: vi.fn(() => 'player-1') }));
+vi.mock('../presentation/http/playerSession', () => ({
+  playerIdFromRequest: vi.fn(() => 'player-1'),
+}));
 
 describe('POST /api/games', () => {
   beforeEach(() => vi.clearAllMocks());
@@ -26,7 +28,7 @@ describe('POST /api/games', () => {
   });
 
   it('requires a signed-in player', async () => {
-    const { playerIdFromRequest } = await import('../api/playerSession');
+    const { playerIdFromRequest } = await import('../presentation/http/playerSession');
     vi.mocked(playerIdFromRequest).mockReturnValueOnce(null);
 
     const response = await action({

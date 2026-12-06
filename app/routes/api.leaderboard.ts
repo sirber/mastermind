@@ -1,4 +1,4 @@
-import { getLeaderboard } from '../api/leaderboardHandlers';
+import { getLeaderboard } from '../composition/leaderboardHandlers';
 
 export async function loader() {
   return Response.json(

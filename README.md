@@ -34,6 +34,30 @@ labels, keyboard navigation, and email focus on session resolution and browser a
 - Must provide a front-end
 - Must provide tests
 
+## Application Architecture
+
+The app uses domain-driven layers, with application and persistence code grouped by game,
+player, and leaderboard responsibilities. The leaderboard is a read model rather than a new
+domain aggregate.
+
+- `app/domain/`: game and player entities, value objects, domain services, and errors. Domain
+  code does not depend on the framework, application handlers, or persistence adapters.
+- `app/application/`: feature-owned commands, queries, DTOs, and repository contracts. Command
+  handlers remain the entry points for game actions; repository ports belong to their feature.
+- `app/infrastructure/`: Prisma implementations and persisted-game mapping, grouped by feature;
+  the shared database client lives in `database/`.
+- `app/presentation/components/`: reusable UI, including leaderboard and project resources.
+- `app/presentation/pages/`: page UI and interaction state, including `HomePage`.
+- `app/presentation/http/`: request parsing and signed-cookie helpers, never imported by browser
+  components or domain logic.
+- `app/composition/`: dependency wiring that connects application handlers to Prisma adapters.
+- `app/routes/` and `app/root.tsx`: React Router entry points. The home route delegates to the
+  presentation page; API routes handle HTTP concerns and invoke composed handlers.
+
+Tests stay beside their subject; route tests verify the public adapters. Architecture tests
+protect inward dependencies and prevent UI components from importing persistence or server wiring.
+The existing gameplay rules, API shapes, session behavior, database schema, and UI are unchanged.
+
 ## Development Environment
 
 - Visual Studio Code

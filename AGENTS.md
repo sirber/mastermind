@@ -74,6 +74,13 @@ Read this file first before making changes or giving recommendations.
 
 ## Working Rules
 
+- App layers are `domain/`, feature-scoped `application/` and `infrastructure/`,
+  `presentation/` (components, pages, HTTP helpers, styles, assets), and `composition/`.
+- Keep React Router entry points in `routes/` and `root.tsx`; the home route delegates to
+  `presentation/pages/HomePage.tsx`. Browser UI must not import composition, infrastructure,
+  or server-only presentation HTTP helpers. Architecture tests protect these boundaries.
+- Repository contracts stay with their owning application feature; Prisma implementations
+  live under the matching infrastructure feature and the client under infrastructure/database/.
 - Keep business logic out of React routes.
 - Prefer small increments.
 - Use TDD for new behavior.

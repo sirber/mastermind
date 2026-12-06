@@ -2,12 +2,23 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
-import Home from './home';
+import Home, { meta } from './home';
+import HomePage from '../presentation/pages/HomePage';
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+describe('home route adapter', () => {
+  it('exports the presentation page directly and retains route metadata', () => {
+    expect(Home).toBe(HomePage);
+    expect(meta({} as Parameters<typeof meta>[0])).toEqual([
+      { title: 'Mastermind' },
+      { name: 'description', content: 'Jouez une partie de Mastermind.' },
+    ]);
+  });
 });
 
 describe('email sign-in focus', () => {

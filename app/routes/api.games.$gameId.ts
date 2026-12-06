@@ -1,7 +1,7 @@
 import type { LoaderFunctionArgs } from 'react-router';
 import { GameNotFoundError } from '../domain/game/errors/GameNotFoundError';
-import { getGame } from '../api/gameHandlers';
-import { playerIdFromRequest } from '../api/playerSession';
+import { getGame } from '../composition/gameHandlers';
+import { playerIdFromRequest } from '../presentation/http/playerSession';
 
 export async function loader({ params, request }: LoaderFunctionArgs) {
   const playerId = playerIdFromRequest(request);

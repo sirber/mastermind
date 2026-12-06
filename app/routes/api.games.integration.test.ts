@@ -4,12 +4,12 @@ import { createHash } from 'node:crypto';
 import { loader as getGameAction } from './api.games.$gameId';
 import { action as startGameAction } from './api.games';
 import { action as submitGuessAction } from './api.games.$gameId.guesses';
-import { PrismaGameRepository } from '../infrastructure/PrismaGameRepository';
-import { prisma } from '../prisma';
+import { PrismaGameRepository } from '../infrastructure/game/PrismaGameRepository';
+import { prisma } from '../infrastructure/database/prisma';
 import type { Color } from '../domain/game/valueObjects/Color';
 import { action as sessionAction, loader as sessionLoader } from './api.session';
 import { loader as leaderboardLoader } from './api.leaderboard';
-import { PrismaLeaderboardRepository } from '../infrastructure/PrismaLeaderboardRepository';
+import { PrismaLeaderboardRepository } from '../infrastructure/leaderboard/PrismaLeaderboardRepository';
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL must be set to run database-backed integration tests');

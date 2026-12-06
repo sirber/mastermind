@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { action, loader } from './api.session';
-import { getPlayerById, loginWithEmail, playAsGuest } from '../api/playerHandlers';
+import { getPlayerById, loginWithEmail, playAsGuest } from '../composition/playerHandlers';
 import { InvalidEmailError } from '../domain/player/errors/InvalidEmailError';
 
-vi.mock('../api/playerHandlers', () => ({
+vi.mock('../composition/playerHandlers', () => ({
   loginWithEmail: { handle: vi.fn() },
   playAsGuest: { handle: vi.fn() },
   getPlayerById: vi.fn(),
 }));
 
-vi.mock('../api/playerSession', () => ({
+vi.mock('../presentation/http/playerSession', () => ({
   createPlayerSessionCookie: vi.fn(() => 'mastermind_session=signed'),
   clearPlayerSessionCookie: vi.fn(() => 'mastermind_session=; Max-Age=0'),
   playerIdFromRequest: vi.fn(() => null),
@@ -39,7 +39,7 @@ describe('/api/session', () => {
   });
 
   it('retains an existing signed identity when guest play is requested again', async () => {
-    const { playerIdFromRequest } = await import('../api/playerSession');
+    const { playerIdFromRequest } = await import('../presentation/http/playerSession');
     vi.mocked(playerIdFromRequest).mockReturnValueOnce('registered-1');
     vi.mocked(getPlayerById).mockResolvedValueOnce({
       id: 'registered-1',
@@ -60,7 +60,7 @@ describe('/api/session', () => {
   });
 
   it('resolves a persisted guest through the existing signed session', async () => {
-    const { playerIdFromRequest } = await import('../api/playerSession');
+    const { playerIdFromRequest } = await import('../presentation/http/playerSession');
     vi.mocked(playerIdFromRequest).mockReturnValueOnce('guest-1');
     vi.mocked(getPlayerById).mockResolvedValueOnce({
       id: 'guest-1',
@@ -115,7 +115,7 @@ describe('/api/session', () => {
   });
 
   it('returns the current player profile for a valid session', async () => {
-    const { playerIdFromRequest } = await import('../api/playerSession');
+    const { playerIdFromRequest } = await import('../presentation/http/playerSession');
     vi.mocked(playerIdFromRequest).mockReturnValueOnce('player-1');
     vi.mocked(getPlayerById).mockResolvedValueOnce({
       id: 'player-1',

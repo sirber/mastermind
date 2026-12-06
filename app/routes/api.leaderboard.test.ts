@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { loader } from './api.leaderboard';
-import { getLeaderboard } from '../api/leaderboardHandlers';
+import { getLeaderboard } from '../composition/leaderboardHandlers';
 
-vi.mock('../api/leaderboardHandlers', () => ({ getLeaderboard: { handle: vi.fn() } }));
+vi.mock('../composition/leaderboardHandlers', () => ({ getLeaderboard: { handle: vi.fn() } }));
 
 describe('GET /api/leaderboard', () => {
   it('returns public ranking without requiring a session and prevents stale caching', async () => {

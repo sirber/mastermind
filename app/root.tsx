@@ -13,7 +13,7 @@ import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import type { Route } from './+types/root';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './app.css';
+import './presentation/styles/app.css';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

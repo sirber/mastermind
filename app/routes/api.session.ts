@@ -4,8 +4,8 @@ import {
   clearPlayerSessionCookie,
   createPlayerSessionCookie,
   playerIdFromRequest,
-} from '../api/playerSession';
-import { getPlayerById, loginWithEmail, playAsGuest } from '../api/playerHandlers';
+} from '../presentation/http/playerSession';
+import { getPlayerById, loginWithEmail, playAsGuest } from '../composition/playerHandlers';
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const playerId = playerIdFromRequest(request);
